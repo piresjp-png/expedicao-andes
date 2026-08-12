@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viagem: Santiago, Atacama e Peru</title>
+    <style>
+        /* Reset básico e configurações de fonte */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            /* Fundo animado com tons andinos (terracota, deserto e céu noturno) */
+            background: linear-gradient(-45deg, #1A2980, #26D0CE, #e65c00, #F9D423);
+            background-size: 400% 400%;
+            animation: gradientBG 20s ease infinite;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow-x: hidden;
+            padding: 2rem 1rem;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 2.5rem 1rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 100%;
+            max-width: 700px;
+            margin: auto;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+        }
+
+        h2 {
+            color: #f1c40f;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+
+        /* Countdown */
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .time-box {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 1rem 0.2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .time-box:hover {
+            transform: translateY(-5px);
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: clamp(1.5rem, 6vw, 3.5rem);
+            font-weight: 700;
+            background: -webkit-linear-gradient(#f1c40f, #e67e22);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        .time-box .label {
+            font-size: clamp(0.55rem, 2vw, 0.85rem);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+            color: #dfe6e9;
+        }
+
+        .destinations {
+            margin-top: 2.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: clamp(0.8rem, 2.5vw, 1rem);
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+        }
+
+        /* Secção Genérica (Voos, Hospedagem, Clima, etc) */
+        .section-box {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            width: 100%;
+        }
+
+        .section-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Voos */
+        .boarding-pass {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin: 0 auto 15px auto;
+            max-width: 500px;
+            text-align: left;
+        }
+
+        .flight-route {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .airport {
+            flex: 1;
+        }
+        .airport.right { text-align: right; }
+
+        .airport .city {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #3498db;
+        }
+
+        .plane-icon {
+            font-size: 1.5rem;
+            color: #f1c40f;
+            padding: 0 10px;
+        }
+
+        .flight-details {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            text-align: center;
+        }
+
+        .detail span {
+            font-size: 0.7rem;
+            color: #a8b2d1;
+            text-transform: uppercase;
+            display: block;
+        }
+
+        .detail strong {
+            font-size: 0.9rem;
+            color: #ffffff;
+        }
+        
+        .status-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 12px;
+            background: rgba(241, 196, 15, 0.15);
+            border: 1px solid #f1c40f;
+            color: #f1c40f;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .status-btn:hover { background: #f1c40f; color: #000; }
+
+        /* Hospedagem */
+        .hosting-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin: 0 auto 15px auto;
+            max-width: 500px;
+            text-align: left;
+        }
+        .hosting-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .hosting-icon { font-size: 2rem; }
+        .hosting-title strong { display: block; font-size: 1.2rem; color: #f1c40f; }
+        .hosting-title span { font-size: 0.85rem; color: #dfe6e9; }
+        .hosting-details { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
+        .h-detail span { display: block; font-size: 0.75rem; color: #a8b2d1; text-transform: uppercase; }
+        .h-detail strong { font-size: 0.95rem; color: #ffffff; }
+        .hosting-address {
+            background: rgba(0, 0, 0, 0.3); padding: 12px; border-radius: 10px;
+            font-size: 0.85rem; color: #dfe6e9; margin-bottom: 15px; line-height: 1.4;
+        }
+        .map-btn {
+            display: flex; justify-content: center; align-items: center; gap: 8px;
+            width: 100%; padding: 10px; background: #3498db; color: #fff;
+            text-decoration: none; border-radius: 10px; font-weight: bold;
+            font-size: 0.95rem; transition: background 0.3s;
+        }
+        .map-btn:hover { background: #2980b9; }
+
+        /* Programação */
+        .schedule-timeline { display: flex; flex-direction: column; gap: 15px; max-width: 500px; margin: 0 auto; }
+        .schedule-day {
+            background: rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2); text-align: left;
+        }
+        .day-header { font-size: 1.1rem; font-weight: bold; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px dashed; }
+        .schedule-item { display: flex; gap: 15px; margin-bottom: 12px; }
+        .schedule-item:last-child { margin-bottom: 0; }
+        .schedule-time { font-weight: bold; color: #f1c40f; min-width: 45px; font-size: 0.9rem; }
+        .schedule-activity strong { display: block; color: #ffffff; font-size: 1rem; margin-bottom: 2px; }
+        .schedule-activity span { color: #dfe6e9; font-size: 0.8rem; line-height: 1.3; display: block; }
+
+        /* Conversor Duplo */
+        .converter-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 500px) {
+            .converter-grid { grid-template-columns: 1fr; }
+        }
+
+        .converter-card {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .converter-card h4 {
+            color: #f1c40f;
+            margin-bottom: 10px;
+        }
+
+        .converter-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 1.2rem;
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .converter-input:focus { outline: none; border-color: #3498db; }
+
+        .result-display {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2ecc71;
+        }
+
+        .rate-hint {
+            font-size: 0.75rem;
+            color: #bdc3c7;
+            margin-top: 5px;
+        }
+
+        /* Clima */
+        .weather-card {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            max-width: 350px;
+            margin: 0 auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .weather-icon { font-size: 3.5rem; }
+        .weather-temp { font-size: 2.5rem; font-weight: bold; color: #f1c40f; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Expedição: Santiago, Atacama e Peru ⛰️</h1>
+        <h2>A próxima grande aventura começa em:</h2>
+        
+        <div class="countdown" id="countdown-container">
+            <div class="time-box">
+                <span id="days">00</span>
+                <div class="label">Dias</div>
+            </div>
+            <div class="time-box">
+                <span id="hours">00</span>
+                <div class="label">Horas</div>
+            </div>
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <div class="label">Minutos</div>
+            </div>
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <div class="label">Segundos</div>
+            </div>
+        </div>
+
+        <div class="destinations">
+            <span class="badge">🇨🇱 Santiago</span>
+            <span class="badge">🌵 Atacama</span>
+            <span class="badge">🇵🇪 Peru</span>
+        </div>
+
+        <!-- Secção de Voos -->
+        <div class="section-box">
+            <h3>✈️ Os Nossos Voos</h3>
+            
+            <!-- Voo 1 -->
+            <div class="boarding-pass">
+                <div class="flight-route">
+                    <div class="airport"><span class="city">Fortaleza</span></div>
+                    <div class="plane-icon">✈️</div>
+                    <div class="airport right"><span class="city">São Paulo</span></div>
+                </div>
+                <div class="flight-details">
+                    <div class="detail"><span>Data</span><strong>28/08</strong></div>
+                    <div class="detail"><span>Hora</span><strong>12:50</strong></div>
+                    <div class="detail"><span>Voo</span><strong>GOL 1555</strong></div>
+                </div>
+                <a href="https://www.google.com/search?q=status+do+voo+G31555" target="_blank" class="status-btn">📡 Status do Voo</a>
+            </div>
+
+            <!-- Voo 2 -->
+            <div class="boarding-pass">
+                <div class="flight-route">
+                    <div class="airport"><span class="city">São Paulo</span></div>
+                    <div class="plane-icon">✈️</div>
+                    <div class="airport right"><span class="city">Santiago</span></div>
+                </div>
+                <div class="flight-details">
+                    <div class="detail"><span>Data</span><strong>28/08</strong></div>
+                    <div class="detail"><span>Hora</span><strong>23:30</strong></div>
+                    <div class="detail"><span>Voo</span><strong>LA 8152</strong></div>
+                </div>
+                <a href="https://www.google.com/search?q=status+do+voo+LA8152" target="_blank" class="status-btn">📡 Status do Voo</a>
+            </div>
+
+            <!-- Voo 3 -->
+            <div class="boarding-pass">
+                <div class="flight-route">
+                    <div class="airport"><span class="city">Santiago</span></div>
+                    <div class="plane-icon">✈️</div>
+                    <div class="airport right"><span class="city">Calama</span></div>
+                </div>
+                <div class="flight-details">
+                    <div class="detail"><span>Data</span><strong>01/09</strong></div>
+                    <div class="detail"><span>Hora</span><strong>05:31</strong></div>
+                    <div class="detail"><span>Voo</span><strong>LA 142</strong></div>
+                </div>
+            </div>
+
+            <!-- Voo 4 -->
+            <div class="boarding-pass">
+                <div class="flight-route">
+                    <div class="airport"><span class="city">Atacama</span></div>
+                    <div class="plane-icon">✈️</div>
+                    <div class="airport right"><span class="city">Cusco</span></div>
+                </div>
+                <div class="flight-details">
+                    <div class="detail"><span>Data</span><strong>06/09</strong></div>
+                    <div class="detail"><span>Hora</span><strong>07:21</strong></div>
+                    <div class="detail"><span>Voo</span><strong>LA 141</strong></div>
+                </div>
+            </div>
+
+            <!-- Voo 5 -->
+            <div class="boarding-pass">
+                <div class="flight-route">
+                    <div class="airport"><span class="city">Cusco</span></div>
+                    <div class="plane-icon">✈️</div>
+                    <div class="airport right"><span class="city">Lima</span></div>
+                </div>
+                <div class="flight-details">
+                    <div class="detail"><span>Data</span><strong>12/09</strong></div>
+                    <div class="detail"><span>Hora</span><strong>07:10</strong></div>
+                    <div class="detail"><span>Voo</span><strong>JA 7030</strong></div>
+                </div>
+            </div>
+
+            <!-- Voo 6 -->
+            <div class="boarding-pass">
+                <div class="flight-route">
+                    <div class="airport"><span class="city">Lima</span></div>
+                    <div class="plane-icon">✈️</div>
+                    <div class="airport right"><span class="city">São Paulo</span></div>
+                </div>
+                <div class="flight-details">
+                    <div class="detail"><span>Data</span><strong>14/09</strong></div>
+                    <div class="detail"><span>Hora</span><strong>19:55</strong></div>
+                    <div class="detail"><span>Voo</span><strong>LA 2394</strong></div>
+                </div>
+            </div>
+
+            <!-- Voo 7 -->
+            <div class="boarding-pass">
+                <div class="flight-route">
+                    <div class="airport"><span class="city">São Paulo</span></div>
+                    <div class="plane-icon">✈️</div>
+                    <div class="airport right"><span class="city">Fortaleza</span></div>
+                </div>
+                <div class="flight-details">
+                    <div class="detail"><span>Data</span><strong>15/09</strong></div>
+                    <div class="detail"><span>Hora</span><strong>14:10</strong></div>
+                    <div class="detail"><span>Voo</span><strong>GOL 1556</strong></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Secção de Hospedagem -->
+        <div class="section-box">
+            <h3>🏠 As Nossas Hospedagens</h3>
+            
+            <!-- Hospedagem 1: Atacama -->
+            <div class="hosting-card">
+                <div class="hosting-header">
+                    <div class="hosting-icon">🌵</div>
+                    <div class="hosting-title">
+                        <strong>Airbnb (Atacama)</strong>
+                        <span>🇨🇱 San Pedro de Atacama, Chile</span>
+                    </div>
+                </div>
+                <div class="hosting-details">
+                    <div class="h-detail"><span>Check-in</span><strong>01/09/2026</strong></div>
+                    <div class="h-detail"><span>Período</span><strong>6 noites</strong></div>
+                    <div class="h-detail"><span>Valor</span><strong>R$ 2.000,00</strong></div>
+                    <div class="h-detail"><span>Obs</span><strong>Dia 25 em 6x</strong></div>
+                </div>
+                <div class="hosting-address">📍 Endereço a definir (Aguardando link do Airbnb)</div>
+            </div>
+
+            <!-- Hospedagem 2: Cusco -->
+            <div class="hosting-card">
+                <div class="hosting-header">
+                    <div class="hosting-icon">🦙</div>
+                    <div class="hosting-title">
+                        <strong>Airbnb (Cusco)</strong>
+                        <span>🇵🇪 Cusco, Peru</span>
+                    </div>
+                </div>
+                <div class="hosting-details">
+                    <div class="h-detail"><span>Check-in</span><strong>06/09/2026</strong></div>
+                    <div class="h-detail"><span>Período</span><strong>A definir</strong></div>
+                </div>
+                <div class="hosting-address">📍 Endereço a definir (Aguardando link do Airbnb)</div>
+            </div>
+
+            <!-- Hospedagem 3: Machu Picchu -->
+            <div class="hosting-card">
+                <div class="hosting-header">
+                    <div class="hosting-icon">⛰️</div>
+                    <div class="hosting-title">
+                        <strong>Hotel Horizonte</strong>
+                        <span>📞 +51 902 903 588</span>
+                    </div>
+                </div>
+                <div class="hosting-details">
+                    <div class="h-detail"><span>Check-in</span><strong>08/09/2026</strong></div>
+                    <div class="h-detail"><span>Período</span><strong>1 diária</strong></div>
+                    <div class="h-detail"><span>Valor</span><strong>R$ 291,61</strong></div>
+                    <div class="h-detail"><span>Pagamento</span><strong style="color:#e74c3c;">Pagar na hospedagem</strong></div>
+                </div>
+                <div class="hosting-address">📍 Avenida Hermanos Ayar 503-H, Águas Calientes<br>Machu Picchu 08006, Peru</div>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=Avenida+Hermanos+Ayar+503-H,+Machu+Picchu,+Peru" target="_blank" class="map-btn">🗺️ Como chegar? (Maps)</a>
+            </div>
+        </div>
+
+        <!-- Secção Programação -->
+        <div class="section-box">
+            <h3>📅 Programação Oficial</h3>
+            
+            <div class="schedule-timeline">
+                
+                <!-- PARTE 1: SANTIAGO -->
+                <div class="schedule-day">
+                    <div class="day-header" style="color:#e74c3c; border-bottom-color:#e74c3c;">🇨🇱 FASE 1: Santiago do Chile</div>
+                    
+                    <div class="schedule-item">
+                        <div class="schedule-time">30/08</div>
+                        <div class="schedule-activity">
+                            <strong>Passeio à Vinícola</strong>
+                            <span>Santiago, Chile (R$ 355,00)</span>
+                        </div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="schedule-time">31/08</div>
+                        <div class="schedule-activity">
+                            <strong>Valle Nevado / Farellones</strong>
+                            <span>Dia nas cordilheiras (R$ 219,35)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PARTE 2: ATACAMA -->
+                <div class="schedule-day">
+                    <div class="day-header" style="color:#f1c40f; border-bottom-color:#f1c40f;">🌵 FASE 2: Deserto do Atacama</div>
+                    <p style="font-size:0.8rem; color:#a8b2d1; margin-bottom:15px; margin-top:-10px;">Agência: WE LOVE | Saldo restante: R$ 1.908,15</p>
+
+                    <div class="schedule-item"><div class="schedule-time">01/09</div><div class="schedule-activity"><strong>Valle de la Luna</strong><span>À tarde (R$ 212,90)</span></div></div>
+                    <div class="schedule-item"><div class="schedule-time">02/09</div><div class="schedule-activity"><strong>Valle Arcoiris</strong><span>Pela manhã (R$ 193,55)</span></div></div>
+                    <div class="schedule-item"><div class="schedule-time">02/09</div><div class="schedule-activity"><strong>Astronomico Experience</strong><span>À noite (R$ 225,81)</span></div></div>
+                    <div class="schedule-item"><div class="schedule-time">03/09</div><div class="schedule-activity"><strong>Piedras Rojas e Lagunas</strong><span>Dia inteiro (R$ 380,65)</span></div></div>
+                    <div class="schedule-item"><div class="schedule-time">04/09</div><div class="schedule-activity"><strong>Rota dos Salares</strong><span>Dia inteiro (R$ 348,39)</span></div></div>
+                    <div class="schedule-item"><div class="schedule-time">05/09</div><div class="schedule-activity"><strong>Geysers El Tatio</strong><span>Meio período (R$ 245,16)</span></div></div>
+                </div>
+
+                <!-- PARTE 3: PERU -->
+                <div class="schedule-day">
+                    <div class="day-header" style="color:#2ecc71; border-bottom-color:#2ecc71;">🇵🇪 FASE 3: Cusco & Machu Picchu</div>
+                    <p style="font-size:0.8rem; color:#a8b2d1; margin-bottom:15px; margin-top:-10px;">⚠️ Lembrete: Trocar ingresso em Cusco!</p>
+
+                    <div class="schedule-item"><div class="schedule-time">07/09</div><div class="schedule-activity"><strong>City Tour Cusco</strong><span>(R$ 76,95)</span></div></div>
+                    <div class="schedule-item"><div class="schedule-time">08/09</div><div class="schedule-activity"><strong>Valle Sagrado + Ollantaytambo</strong><span>Trem IncaRail 16h36 Ida</span></div></div>
+                    <div class="schedule-item"><div class="schedule-time">09/09</div><div class="schedule-activity"><strong>Machu Picchu Clássico ⛰️</strong><span>Trem PeruRail 16h22 Volta</span></div></div>
+                    <div class="schedule-item"><div class="schedule-time">10/09</div><div class="schedule-activity"><strong>Laguna Humantay</strong><span>(R$ 153,90)</span></div></div>
+                    <div class="schedule-item"><div class="schedule-time">12/09</div><div class="schedule-activity"><strong>Montanha 7 Cores</strong><span>(R$ 153,90)</span></div></div>
+                </div>
+                
+                <!-- PARTE 4: LIMA -->
+                <div class="schedule-day">
+                    <div class="day-header" style="color:#3498db; border-bottom-color:#3498db;">🇵🇪 FASE 4: Lima e Despedida</div>
+                    <div class="schedule-item"><div class="schedule-time">13/09</div><div class="schedule-activity"><strong>Explorar Lima</strong><span>Passeio, Compras e Jantar Final</span></div></div>
+                    <div class="schedule-item"><div class="schedule-time">14/09</div><div class="schedule-activity"><strong>Retorno ao Brasil ✈️</strong><span>Às 19:55 - Voo Lima > SP</span></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Secção Clima -->
+        <div class="section-box">
+            <h3>⛅ Clima: Santiago (Chile)</h3>
+            <div class="weather-card">
+                <div class="weather-icon" id="weather-icon">--</div>
+                <div>
+                    <div class="weather-temp" id="weather-temp">--°C</div>
+                    <div id="weather-desc" style="color:#3498db;">A carregar...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Secção Conversor -->
+        <div class="section-box">
+            <h3>💱 Conversores (Para Reais)</h3>
+            <div class="converter-grid">
+                <!-- Chile -->
+                <div class="converter-card">
+                    <h4>🇨🇱 Pesos Chilenos</h4>
+                    <input type="number" id="clp-input" class="converter-input" placeholder="0 CLP">
+                    <div class="result-display" id="clp-result">R$ 0,00</div>
+                    <div class="rate-hint" id="clp-rate">Buscando cotação...</div>
+                </div>
+                <!-- Peru -->
+                <div class="converter-card">
+                    <h4>🇵🇪 Soles Peruanos</h4>
+                    <input type="number" id="pen-input" class="converter-input" placeholder="0 PEN">
+                    <div class="result-display" id="pen-result">R$ 0,00</div>
+                    <div class="rate-hint" id="pen-rate">Buscando cotação...</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 1. CONTAGEM REGRESSIVA (Data do primeiro voo: 28/08/2026 12:50)
+        const tripDate = new Date("2026/08/28 12:50:00").getTime();
+
+        const updateCountdown = () => {
+            const now = new Date().getTime();
+            const distance = tripDate - now;
+
+            if (distance < 0) {
+                document.getElementById("countdown-container").innerHTML = `<h3 style="color:#2ecc71;">Boa viagem! 🎉</h3>`;
+                return;
+            }
+
+            document.getElementById("days").innerText = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
+            document.getElementById("hours").innerText = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
+        };
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 2. CLIMA (Santiago: Lat -33.44, Lon -70.66)
+        async function fetchWeather() {
+            try {
+                const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-33.44&longitude=-70.66&current_weather=true');
+                const data = await res.json();
+                
+                document.getElementById("weather-temp").innerText = `${Math.round(data.current_weather.temperature)}°C`;
+                
+                const code = data.current_weather.weathercode;
+                const map = {
+                    0: {d: "Limpo", i: "☀️"}, 1: {d: "Limpo", i: "🌤️"}, 2: {d: "Parc. Nublado", i: "⛅"}, 3: {d: "Nublado", i: "☁️"},
+                    61: {d: "Chuva Leve", i: "🌦️"}, 63: {d: "Chuva", i: "🌧️"}, 71: {d: "Neve", i: "🌨️"}
+                };
+                const cond = map[code] || {d: "Misto", i: "🌥️"};
+                
+                document.getElementById("weather-desc").innerText = cond.d;
+                document.getElementById("weather-icon").innerText = cond.i;
+            } catch (e) {
+                document.getElementById("weather-desc").innerText = "Erro";
+            }
+        }
+        fetchWeather();
+
+        // 3. CONVERSOR DE MOEDAS (CLP e PEN para BRL)
+        let rateCLP = 0, ratePEN = 0;
+        const formatBRL = (val) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val);
+
+        async function fetchRates() {
+            try {
+                // Busca cotação dupla na API Pública
+                const res = await fetch('https://economia.awesomeapi.com.br/last/CLP-BRL,PEN-BRL');
+                const data = await res.json();
+                
+                rateCLP = parseFloat(data.CLPBRL.bid);
+                ratePEN = parseFloat(data.PENBRL.bid);
+                
+                document.getElementById("clp-rate").innerText = `1 CLP = ${rateCLP.toFixed(4)} BRL`;
+                document.getElementById("pen-rate").innerText = `1 PEN = ${ratePEN.toFixed(2)} BRL`;
+                
+                calcCLP(); calcPEN();
+            } catch (e) {
+                console.error("Erro nas moedas", e);
+            }
+        }
+
+        const calcCLP = () => {
+            const val = parseFloat(document.getElementById("clp-input").value) || 0;
+            document.getElementById("clp-result").innerText = formatBRL(val * rateCLP);
+        };
+        const calcPEN = () => {
+            const val = parseFloat(document.getElementById("pen-input").value) || 0;
+            document.getElementById("pen-result").innerText = formatBRL(val * ratePEN);
+        };
+
+        document.getElementById("clp-input").addEventListener("input", calcCLP);
+        document.getElementById("pen-input").addEventListener("input", calcPEN);
+        fetchRates();
+    </script>
+</body>
+</html>
